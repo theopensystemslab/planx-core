@@ -1030,6 +1030,7 @@ export class DigitalPlanning {
       this.applicationType?.startsWith("amendment") ||
       this.applicationType === "listed" ||
       this.applicationType === "ldc.listedBuildingWorks" ||
+      this.applicationType === "ldc.existing" ||
       this.applicationType === "approval.conditions"
     ) {
       return undefined;
