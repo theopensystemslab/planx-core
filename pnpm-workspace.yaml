@@ -2,3 +2,4 @@ minimumReleaseAge: 10080
 
 minimumReleaseAgeExclude:
   - fast-uri@4.2.3
+  - glob@15.0.14
