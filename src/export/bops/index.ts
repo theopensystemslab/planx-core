@@ -1,4 +1,4 @@
-import { load } from "cheerio";
+import { DomUtils, parseDocument } from "htmlparser2";
 import { isEmpty, isNil } from "lodash-es";
 import { marked } from "marked";
 
@@ -327,13 +327,12 @@ export function formatProposalDetails({
 
 export const parsePolicyRefs = (markdownOrHTML: string) => {
   const htmlString = marked.parse(markdownOrHTML, { async: false }) as string;
-  const $ = load(htmlString);
-  const policyRefs = $("a").map((_index, el) => ({
-    text: $(el).prop("textContent")?.trim() ?? undefined,
-    url: $(el).attr("href"),
-  }));
+  const links = DomUtils.getElementsByTagName("a", parseDocument(htmlString));
 
-  return policyRefs.toArray();
+  return links.map((link) => ({
+    text: DomUtils.textContent(link).trim(),
+    url: link.attribs.href,
+  }));
 };
 
 export function computeBOPSParams({
