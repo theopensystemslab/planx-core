@@ -3,3 +3,4 @@ minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - fast-uri@4.2.3
   - minimatch@11.0.25
+  - glob@15.0.14
